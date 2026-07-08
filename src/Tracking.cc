@@ -2600,7 +2600,9 @@ void Tracking::MonocularInitialization()
                 {
                     const int u = static_cast<int>(std::round(mInitialFrame.mvKeys[i].pt.x));
                     const int v = static_cast<int>(std::round(mInitialFrame.mvKeys[i].pt.y));
-                    const auto& color = mInitialFrame.imgLeftRGB.at<cv::Vec3f>(v, u);
+                    cv::Vec3f color(0.f, 0.f, 0.f);
+                    if (!mInitialFrame.imgLeftRGB.empty())
+                        color = mInitialFrame.imgLeftRGB.at<cv::Vec3f>(v, u);
                     mvIniColorRGB[i].x() = color[0];
                     mvIniColorRGB[i].y() = color[1];
                     mvIniColorRGB[i].z() = color[2];

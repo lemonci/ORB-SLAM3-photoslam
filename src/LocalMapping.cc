@@ -594,7 +594,9 @@ void LocalMapping::CreateNewMapPoints()
                     const cv::KeyPoint &kp1Ori = mpCurrentKeyFrame->mvKeys[idx1];
                     const int u = static_cast<int>(std::round(kp1Ori.pt.x));
                     const int v = static_cast<int>(std::round(kp1Ori.pt.y));
-                    const auto& color = mpCurrentKeyFrame->imgLeftRGB.at<cv::Vec3f>(v, u);
+                    cv::Vec3f color(0.f, 0.f, 0.f);
+                    if (!mpCurrentKeyFrame->imgLeftRGB.empty())
+                        color = mpCurrentKeyFrame->imgLeftRGB.at<cv::Vec3f>(v, u);
                     colorRGB.x() = color[0];
                     colorRGB.y() = color[1];
                     colorRGB.z() = color[2];

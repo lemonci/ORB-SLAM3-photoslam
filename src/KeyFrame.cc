@@ -768,7 +768,9 @@ bool KeyFrame::UnprojectStereo(int i, Eigen::Vector3f &x3D, Eigen::Vector3f &col
 
         const int ui = static_cast<int>(std::round(u));
         const int vi = static_cast<int>(std::round(v));
-        const cv::Vec3f& color = this->imgLeftRGB.at<cv::Vec3f>(vi, ui);
+        cv::Vec3f color(0.f, 0.f, 0.f);
+        if (!this->imgLeftRGB.empty())
+            color = this->imgLeftRGB.at<cv::Vec3f>(vi, ui);
         colorRGB.x() = color[0];
         colorRGB.y() = color[1];
         colorRGB.z() = color[2];

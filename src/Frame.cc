@@ -213,9 +213,10 @@ Frame::Frame(const cv::Mat &imGray, const cv::Mat &imDepth, const cv::Mat &imRGB
     // Frame ID
     mnId=nNextId++;
 
-    // Save RGB image for Gaussian Mapping
-    this->imgLeftRGB = imRGB.clone();
-    this->imgAuxiliary = imDepth.clone();
+    // Photo-SLAM saved RGB/depth clones here for Gaussian Mapping; orb_odometry
+    // has no mapper consuming them and the retained copies grow unbounded
+    // (~13 MB x every KeyFrame => kernel OOM on long sequences), so keep them
+    // empty. All readers guard on .empty() and fall back to black point colors.
 
     // Scale Level Info
     mnScaleLevels = mpORBextractorLeft->GetLevels();
@@ -1033,7 +1034,9 @@ bool Frame::UnprojectStereo(const int &i, Eigen::Vector3f &x3D, Eigen::Vector3f 
         const float vOri = mvKeys[i].pt.y;
         const int ui = static_cast<int>(std::round(uOri));
         const int vi = static_cast<int>(std::round(vOri));
-        const cv::Vec3f& color = this->imgLeftRGB.at<cv::Vec3f>(vi, ui);
+        cv::Vec3f color(0.f, 0.f, 0.f);
+        if (!this->imgLeftRGB.empty())
+            color = this->imgLeftRGB.at<cv::Vec3f>(vi, ui);
         colorRGB.x() = color[0];
         colorRGB.y() = color[1];
         colorRGB.z() = color[2];
