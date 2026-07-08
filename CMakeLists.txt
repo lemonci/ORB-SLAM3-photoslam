@@ -110,6 +110,7 @@ include/Config.h
 include/Settings.h)
 
 add_subdirectory(Thirdparty/g2o)
+add_dependencies(${PROJECT_NAME} g2o)  # linked by file path below, so declare the build order explicitly
 
 target_link_libraries(${PROJECT_NAME}
 ${OpenCV_LIBS}
