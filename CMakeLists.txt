@@ -1,15 +1,14 @@
 cmake_minimum_required(VERSION 3.5)
 project(ORB_SLAM3)
 
-#IF(NOT CMAKE_BUILD_TYPE)
-#  SET(CMAKE_BUILD_TYPE Release)
-#ENDIF()
-SET(CMAKE_BUILD_TYPE Debug)
+IF(NOT CMAKE_BUILD_TYPE)
+  SET(CMAKE_BUILD_TYPE Release)
+ENDIF()
 
 MESSAGE("Build type: " ${CMAKE_BUILD_TYPE})
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -O3")#  -Wall ")#
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}   -O3 -D_GLIBCXX_USE_CXX11_ABI=0")# -Wall")#
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS}   -O3")# -Wall")#
 set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE}")# -march=native")
 set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE}")# -march=native")
 
@@ -36,12 +35,9 @@ MESSAGE("OPENCV VERSION: ${OpenCV_VERSION}")
 find_package(Eigen3 3.1.0 REQUIRED)
 find_package(realsense2)
 
-# Force use of custom OpenCV with correct CUDA
-set(CMAKE_CUDA_COMPILER "/home/mistlab/anaconda3/envs/reggs/bin/nvcc")
-set(CUDA_TOOLKIT_ROOT_DIR "/home/mistlab/anaconda3/envs/reggs")
-set(CUDAToolkit_ROOT "/home/mistlab/anaconda3/envs/reggs")
-set(OpenCV_DIR ${PROJECT_SOURCE_DIR}/../opencv-cuda118/lib/cmake/opencv4)
 find_package(OpenCV 4 REQUIRED)
+find_package(Boost REQUIRED COMPONENTS serialization)
+find_package(OpenSSL REQUIRED)
 
 include_directories(
 ${PROJECT_SOURCE_DIR}
@@ -120,8 +116,8 @@ ${OpenCV_LIBS}
 ${EIGEN3_LIBS}
 ${PROJECT_SOURCE_DIR}/Thirdparty/DBoW2/lib/libDBoW2.so
 ${PROJECT_SOURCE_DIR}/Thirdparty/g2o/lib/libg2o.so
-${PROJECT_SOURCE_DIR}/../third_party/boost-install/lib/libboost_serialization.so
--lcrypto
+Boost::serialization
+OpenSSL::Crypto
 )
 
 # If RealSense SDK is found the library is added and its examples compiled

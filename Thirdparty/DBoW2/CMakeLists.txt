@@ -6,7 +6,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS}  -Wall  -O3")# -march=native ")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall  -O3 -D_GLIBCXX_USE_CXX11_ABI=0")# -march=native")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall  -O3")# -march=native")
 
 set(HDRS_DBOW2
   DBoW2/BowVector.h
@@ -28,7 +28,6 @@ set(SRCS_DUTILS
   DUtils/Random.cpp
   DUtils/Timestamp.cpp)
 
-set(OpenCV_DIR ${PROJECT_SOURCE_DIR}/../../opencv-cuda118/lib/cmake/opencv4)
 find_package(OpenCV 4 QUIET)
 if(NOT OpenCV_FOUND)
    find_package(OpenCV 3.0 QUIET)
